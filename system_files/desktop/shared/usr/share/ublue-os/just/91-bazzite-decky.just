@@ -39,8 +39,9 @@ setup-decky ACTION="":
         echo "Making a /home/deck symlink to fix plugins that do not use environment variables."
         sudo -A ln -sf "$HOME" /home/deck
       fi
-      curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh |
-        sed 's|sudo|sudo -A |g' | sh
+      curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_release.sh -o /tmp/install-decky.sh
+      chmod +x /tmp/install-decky.sh
+      sudo -A /tmp/install-decky.sh
       sudo -A chcon -R -t bin_t $HOME/homebrew/services/PluginLoader
     }
     install_prerelease() {
@@ -49,12 +50,14 @@ setup-decky ACTION="":
         echo "Making a /home/deck symlink to fix plugins that do not use environment variables."
         sudo -A ln -sf "$HOME" /home/deck
       fi
-      curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_prerelease.sh | sh
+      curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/install_prerelease.sh -o /tmp/install-decky-prerelease.sh
+      chmod +x /tmp/install-decky-prerelease.sh
+      sudo -A /tmp/install-decky-prerelease.sh
       sudo -A chcon -R -t bin_t $HOME/homebrew/services/PluginLoader
     }
     uninstall() {
       echo "Uninstalling Decky Loader..."
-      curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/uninstall.sh | sh
+      curl -L https://github.com/SteamDeckHomebrew/decky-installer/releases/latest/download/uninstall.sh | sudo -A sh
       echo "Decky Loader has been uninstalled."
     }
     OPTION={{ ACTION }}
